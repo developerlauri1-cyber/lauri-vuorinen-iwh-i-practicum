@@ -27,6 +27,30 @@ app.get('/update-cobj', (req, res) => {
 
 // * Code for Route 3 goes here
 
+app.post('/update-cobj', async (req, res) => {
+    const url = 'https://api.hubapi.com/crm/v3/objects/2-259014125';
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
+    const newRecord = {
+        properties: {
+            name: req.body.name,
+            hockey_camp_name: req.body.name,
+            location: req.body.location,
+            skill_level: req.body.skill_level
+        }
+    };
+
+    try {
+        await axios.post(url, newRecord, { headers });
+        res.redirect('/');
+    } catch (error) {
+        console.error(error.response ? error.response.data : error.message);
+        res.status(500).send('Could not save the camp.');
+    }
+});
+
 /** 
 * * This is sample code to give you a reference for how you should structure your calls. 
 
