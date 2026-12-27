@@ -1,0 +1,19 @@
+doctype html
+html
+  head
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    h1 Add a hockey camp
+    a(href="/") Return to the homepage
+    form.form-wrapper(action="/update-cobj", method="POST")
+      label(for="name") Name
+      input#name(type="text", name="name", required)
+      label(for="location") Location
+      input#location(type="text", name="location", required)
+      label(for="skill_level") Skill level
+      select#skill_level(name="skill_level", required)
+        option(value="beginner") Beginner
+        option(value="intermediate") Intermediate
+        option(value="advanced") Advanced
+      input(type="submit", value="Add camp")
